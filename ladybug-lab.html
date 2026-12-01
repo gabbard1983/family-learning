@@ -186,28 +186,41 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 <script>
 /* ===== THIS WEEK'S CONTENT (updated weekly from the class sheets) ===== */
 const WEEK = {
-  label: "Week of Nov 10 · UFLI 66 & 67a · Math Unit 5",
-  open:   ["we","hi","go","me","he","she","no","be","so"],
-  closed: ["wet","him","got","met","red","hot","kick","stop","bed","not"],
-  compounds: [["sun","set"],["hot","dog"],["kick","ball"],["bath","tub"],["sand","box"],["up","hill"],["him","self"],["some","thing"],["camp","fire"],["step","dad"],["back","pack"],["hand","stand"]],
+  label: "Week of Nov 30 · UFLI 68 & 71 · Math Unit 5 wrap-up",
+  // UFLI 68: open/closed two-syllable words (first syllable open, long vowel)
+  syl: [["o","pen"],["i","tem"],["mu","sic"],["se","cret"],["fro","zen"],["ta","ken"],["do","nut"],["si","lent"],["to","ken"],["ra","ven"],["bo","nus"],["hu","man"],["ro","bot"],["pi","lot"],["mo","ment"],["ba","con"]],
+  sylClash: {to:["tem"],ba:["sic"],se:["ven"],i:["con"],ro:["man"],o:["ven"],do:["zen"],ta:["lent"]}, // combos that also make real words
+  // UFLI 67b: closed/closed (first syllable closed, short vowel)
+  closed2: [["con","test"],["chick","en"],["pic","nic"],["nap","kin"],["bas","ket"],["mag","net"],["kit","ten"],["rab","bit"],["muf","fin"],["hid","den"]],
+  // UFLI 71: -tch and -dge right after a short vowel; ch/ge words show when NOT to add t or d
+  tch: ["itch","match","fetch","sketch","snatch","stitch","ditch","witch","switch","catch","patch","latch","pitch","hutch","notch"],
+  dge: ["edge","badge","lodge","fridge","grudge","smudge","ledge","pledge","sledge","bridge","judge","fudge","hedge","dodge","nudge","ridge"],
+  chge: ["peach","beach","coach","teach","lunch","bench","pinch","page","cage","huge","stage","change"],
   heart: [
-    {w:"friend", wrong:["frend","freind","frind"], s:"My ___ has to go home.", hint:"The heart part is <b>ie</b>: fr-ie-nd."},
-    {w:"because", wrong:["becuz","becaus","becose"], s:"I am happy ___ it is sunny.", hint:"The heart parts are <b>au</b> and <b>se</b>: bec-au-se."}
+    {w:"woman", wrong:["wuman","womun","wooman"], s:"The man and the ___ went for a walk.", hint:"The heart parts are <b>o</b> (says /oo/ like in book) and <b>a</b> (says /u/): w-o-m-a-n."},
+    {w:"women", wrong:["wimin","wimen","womin"], s:"Three ___ sang in the band.", hint:"The heart parts are <b>o</b> and <b>e</b>. Both say /i/: w-o-m-e-n."},
+    {w:"move", wrong:["moov","muve","moove"], s:"We will ___ to a new house.", hint:"The heart part is <b>o</b>. It says /oo/. The <b>e</b> is silent: m-o-v-e."}
   ],
   spelling: [
-    ["sandbox","I did a handstand by the sandbox."],["sunset","We saw a pink sunset."],["uphill","The pup ran uphill."],
-    ["bathtub","The duck is in the bathtub."],["himself","He made it by himself."],["something","I see something in the grass."],
-    ["hotdog","Dad got a hotdog."],["kickball","We play kickball at recess."],["friend","My friend has to go home."],
-    ["because","I smile because I am happy."],["she","She has a red kite."],["got","I got a fish."],["wet","The dog is wet."],["red","The ladybug is red."]
+    ["itch","Bug bites itch."],["match","My socks match."],["fetch","The dog will fetch the ball."],["switch","Flip the light switch."],
+    ["stitch","Mom can stitch the doll's dress."],["edge","The cat sat on the edge of the bed."],["badge","The vet has a badge."],["fridge","The milk is in the fridge."],
+    ["bridge","The fox ran over the bridge."],["dodgeball","They love dodgeball."],["matching","The twins were matching."],
+    ["open","Please open the door."],["music","We dance to the music."],["secret","Can you keep a secret?"],["frozen","The pond is frozen."],
+    ["taken","The bunny has taken a carrot."],["donut","I had a pink donut."],["silent","The owl is silent at night."],["robot","The robot can dance."],
+    ["tokens","My friend has two tokens."],["raven","The raven came by many times."],["woman","The woman fed the ducks."],["women","Three women sang a song."],["move","Can you move your chair?"]
   ]
 };
 
 /* ===== REVIEW: earlier weeks, mixed in so older skills stay fresh =====
    Oct 19–23: UFLI 63 (-es), Math Unit 4 word problems
    Nov 2–6:   UFLI 64 (-ed), UFLI 65 (-ing), comparison problems
-   Spelling Bee: Scripps One Bee second-grade list (50 words) */
+   Spelling Bee: Scripps One Bee second-grade list (50 words)
+   Nov 10–20: UFLI 66 (open/closed), 67a (compound words), Math Unit 5 strategies */
 const REVIEW = {
-  label: "UFLI 63–65 (-es, -ed, -ing) · Math Unit 4 story problems · Spelling Bee words",
+  label: "UFLI 63–67 (-es, -ed, -ing, open/closed, compound words) · Math Unit 4 story problems · Spelling Bee words",
+  open:   ["we","hi","go","me","he","she","no","be","so"],
+  closed: ["wet","him","got","met","red","hot","kick","stop","bed","not"],
+  compounds: [["sun","set"],["hot","dog"],["kick","ball"],["bath","tub"],["sand","box"],["up","hill"],["him","self"],["some","thing"],["camp","fire"],["step","dad"],["back","pack"],["hand","stand"]],
   es: [["fox","foxes"],["box","boxes"],["dish","dishes"],["lunch","lunches"],["glass","glasses"],["dress","dresses"],["bench","benches"],["brush","brushes"],["bunch","bunches"],["peach","peaches"],["wish","wishes"],["bus","buses"]],
   s:  [["cat","cats"],["dog","dogs"],["frog","frogs"],["bug","bugs"],["kite","kites"],["duck","ducks"],["hat","hats"],["pig","pigs"],["shell","shells"],["nest","nests"]],
   endings: [ // past = "yesterday" sentence (-ed), now = "is/are" sentence (-ing)
@@ -231,6 +244,8 @@ const REVIEW = {
     {b:"send", ing:"sending", s:"sends", now:"I am ___ a card to Nana."}
   ],
   heart: [
+    {w:"friend", wrong:["frend","freind","frind"], s:"My ___ has to go home.", hint:"The heart part is <b>ie</b>: fr-ie-nd."},
+    {w:"because", wrong:["becuz","becaus","becose"], s:"I am happy ___ it is sunny.", hint:"The heart parts are <b>au</b> and <b>se</b>: bec-au-se."},
     {w:"any", wrong:["eny","ene","enny"], s:"Is there ___ milk left?", hint:"The heart part is <b>a</b>. It sounds like /e/: a-ny."},
     {w:"many", wrong:["meny","mene","menny"], s:"She fixed ___ of the kites.", hint:"The heart part is <b>a</b>. It sounds like /e/: ma-ny."},
     {w:"been", wrong:["bin","ben","benn"], s:"Have you ___ camping?", hint:"The heart part is <b>ee</b>. It sounds like /i/: b-ee-n."},
@@ -241,7 +256,9 @@ const REVIEW = {
     ["rested","The lion rested in the shade."],["filled","Mom filled the dog bowl."],["wished","I wished for a puppy."],
     ["asking","Kit is asking to play."],["sending","I am sending a card."],["fishing","The bear is fishing."],["singing","The bird is singing."],
     ["helping","I am helping Dad."],["standing","The flamingo is standing on one leg."],["foxes","Two foxes ran by."],["dishes","I help wash the dishes."],
-    ["lunches","We packed our lunches."],["any","Is there any milk left?"],["many","I see many ducks."],["been","Have you been camping?"],["into","The frog jumped into the pond."]
+    ["lunches","We packed our lunches."],["any","Is there any milk left?"],["many","I see many ducks."],["been","Have you been camping?"],["into","The frog jumped into the pond."],
+    ["sandbox","I did a handstand by the sandbox."],["sunset","We saw a pink sunset."],["kickball","We play kickball at recess."],["something","I see something in the grass."],
+    ["bathtub","The duck is in the bathtub."],["friend","My friend has to go home."],["because","I smile because I am happy."],["she","She has a red kite."],["wet","The dog is wet."]
   ],
   bee: [
     ["chips","We had chips with lunch."],["beans","The farmer planted beans."],["mouth","The hippo opened its big mouth."],["spray","The whale let out a spray of water."],
@@ -397,9 +414,10 @@ const SAME_START = [
   ["before","behind","began","because"],["were","where","when","went"],["there","three","these","then"],["what","when","where","which"],
   ["jump","jumped","jumping","jumps"],["play","played","playing","plays"],["fish","fished","fishing","fishes"],["hop","hope","hopped","hoping"],
   ["tap","tape","tapped","taped"],["kit","kite","kitten","kitchen"],["sun","sunny","sunset","sunflower"],["rain","rainbow","raining","raindrop"],
-  ["unicorn","uniform","until","under"],["basket","basketball","bask","bash"]
+  ["unicorn","uniform","until","under"],["basket","basketball","bask","bash"],
+  ["catch","cat","cash","can"],["bridge","brick","bring","bride"],["frozen","from","frog","front"],["music","much","mud","must"]
 ];
-const HEART_WORDS = new Set("the a said was of to you your they were are what who where there their some come one once do does done have give live love other mother brother father from into any many been friend because again could would should put two says want water very eye eyes".split(" "));
+const HEART_WORDS = new Set("the a said was of to you your they were are what who where there their some come one once do does done have give live love other mother brother father from into any many been friend because again could would should put two says want water very eye eyes woman women move".split(" "));
 
 /* ===== word chunker: letter-sound chunks + syllables, for "sound it out" ===== */
 const OVR={stalactites:"sta|lac|tites",suitcase:"suit|case",teammates:"team|mates",bakery:"ba|ke|ry",driveway:"drive|way",everyone:"ev|ery|one",
@@ -630,9 +648,12 @@ const GAMES = [
   {id:"hop", area:"math", ico:"🐸", name:"Frog Hops", desc:"Count on with a number line", color:"t-leaf", gen:genHop},
   {id:"split", area:"math", ico:"🧩", name:"Tens & Ones", desc:"Break numbers apart to add", color:"t-blue", gen:genSplit},
   {id:"adjust", area:"math", ico:"🎨", name:"Friendly Numbers", desc:"Adjust to make adding easy", color:"t-grape", gen:genAdjust},
-  {id:"doors", area:"words", ico:"🚪", name:"Open or Closed?", desc:"Sort the syllables", color:"t-blue", gen:genDoors},
-  {id:"compound", area:"words", ico:"🔗", name:"Word Builder", desc:"Make compound words", color:"t-leaf", gen:genCompound},
-  {id:"heart", area:"words", ico:"❤️", name:"Heart Words", desc:"friend, because, and old favorites", color:"t-red", gen:genHeart},
+  {id:"three", area:"math", ico:"🌈", name:"Three Numbers", desc:"Find a friendly pair first", color:"t-red", gen:genThree},
+  {id:"twostep", area:"math", ico:"👣", name:"Two-Step Stories", desc:"Solve it in two steps", color:"t-leaf", gen:genTwoStep},
+  {id:"doors", area:"words", ico:"🚪", name:"Open or Closed?", desc:"Is the first syllable open?", color:"t-blue", gen:genDoors},
+  {id:"compound", area:"words", ico:"🔗", name:"Word Builder", desc:"Put syllables together", color:"t-leaf", gen:genCompound},
+  {id:"tch", area:"words", ico:"🏅", name:"Catch the Badge", desc:"-tch or -dge?", color:"t-grape", gen:genTch},
+  {id:"heart", area:"words", ico:"❤️", name:"Heart Words", desc:"woman, women, move & more", color:"t-red", gen:genHeart},
   {id:"spell", area:"words", ico:"🔊", name:"Listen & Spell", desc:"Hear a word, tap the letters", color:"t-sun", gen:()=>genSpell()},
   {id:"lookend", area:"reading", ico:"👀", name:"Look to the End", desc:"Read every letter, not just the start", color:"t-blue", gen:genLookEnd},
   {id:"story", area:"review", ico:"📖", name:"Story Problems", desc:"Add or subtract?", color:"t-leaf", gen:()=>genOwn(randomProblem())},
@@ -744,36 +765,66 @@ function genAdjust(){
 const DOOR_OPEN = `<svg width="56" height="72" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="30" height="40" fill="#fff6d6" stroke="currentColor" stroke-width="2"/><path d="M2 2 L16 8 L16 46 L2 42 Z" fill="#7fb3e0" stroke="currentColor" stroke-width="2"/></svg>`;
 const DOOR_CLOSED = `<svg width="56" height="72" viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="30" height="40" fill="#e07f7f" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="23" r="2.5" fill="currentColor"/></svg>`;
 function genDoors(){
-  const isOpen=Math.random()<.5; const w = pick(isOpen?WEEK.open:WEEK.closed);
+  const two=Math.random()<.65; let w, isOpen, first, parts;
+  if(two){ isOpen=Math.random()<.55; parts=pick(isOpen?WEEK.syl:WEEK.closed2); first=parts[0]; w=parts.join(""); }
+  else { isOpen=Math.random()<.5; w=first=pick(isOpen?REVIEW.open:REVIEW.closed); }
   return { async render(el){
-    el.appendChild($(`<div class="prompt">Read the word. Is the syllable open or closed?</div>`));
-    el.appendChild($(`<div class="word">${w}</div>`));
+    el.appendChild($(`<div class="prompt">${two ? "Read the word. Is the <b>first</b> syllable open or closed?" : "Read the word. Is the syllable open or closed?"}</div>`));
+    el.appendChild($(two ? `<div class="word"><span style="color:var(--blue);text-decoration:underline">${parts[0]}</span><span style="opacity:.45"> · </span>${parts[1]}</div>` : `<div class="word">${w}</div>`));
     if(canSpeak()){ const sp=$(`<button class="speak">🔊 Hear it</button>`); sp.onclick=()=>say(w); el.appendChild(sp); }
     const d=$(`<div class="doors"><button class="door o" data-v="1">${DOOR_OPEN}Open<small>ends in a vowel · long sound</small></button><button class="door c" data-v="0">${DOOR_CLOSED}Closed<small>ends in a consonant · short sound</small></button></div>`);
     el.appendChild(d); const hint=$(`<div class="hint" hidden></div>`); el.appendChild(hint); let miss=false;
     await new Promise(res=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{
       if((b.dataset.v==="1")===isOpen){ b.classList.add("right"); yay(); say(w); d.querySelectorAll("button").forEach(x=>x.disabled=true); setTimeout(res,800); }
-      else { b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); oops(); miss=true; const last=w[w.length-1];
-        hint.innerHTML = `💡 <b>${w}</b> ends with <b>${last}</b>. ${"aeiou".includes(last)?"That's a vowel, so the door is open!":"That's a consonant. It closes the door!"}`; hint.hidden=false; }
+      else { b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); oops(); miss=true; const last=first[first.length-1];
+        hint.innerHTML = `💡 <b>${first}</b> ends with <b>${last}</b>. ${"aeiou".includes(last)?"That's a vowel, so the door is open! The vowel says its name.":"That's a consonant. It closes the door, so the vowel is short."}`; hint.hidden=false; }
     }));
     return !miss; } };
 }
 
 function genCompound(){
-  const [a,b]=pick(WEEK.compounds);
-  // skip second parts that would ALSO make a real word with this first part (up+set, kick+stand...)
-  const ALSO = {up:["set"],back:["fire"],hand:["set","ball"],kick:["stand"],hot:["box"],sun:["box"]};
-  const others=shuffle(WEEK.compounds.map(p=>p[1]).filter(x=>x!==b && !(ALSO[a]||[]).includes(x))).slice(0,3);
+  const syl=Math.random()<.7; const list=syl?WEEK.syl:REVIEW.compounds; const [a,b]=pick(list);
+  // skip second parts that would ALSO make a real word with this first part (up+set, ta+lent...)
+  const ALSO = syl ? WEEK.sylClash : {up:["set"],back:["fire"],hand:["set","ball"],kick:["stand"],hot:["box"],sun:["box"]};
+  const others=shuffle([...new Set(list.map(p=>p[1]))].filter(x=>x!==b && !(ALSO[a]||[]).includes(x))).slice(0,3);
   return { async render(el){
-    const first = await mcStep(el,{prompt:"Pick the word that makes a compound word.", show:`<div class="word">${a} + ?</div>`, answer:b, choices:shuffle([b,...others]), words:true, hint:`Say "${a}" with each word. Which one is a real word?`});
+    const first = await mcStep(el,{prompt: syl ? "Which syllable finishes the word?" : "Pick the word that makes a compound word.", show:`<div class="word">${a} + ?</div>`, answer:b, choices:shuffle([b,...others]), words:true,
+      hint: syl ? `<b>${a}</b> is an open syllable, so the vowel says its name. Try each ending with it. Which one is a real word?` : `Say "${a}" with each word. Which one is a real word?`});
     el.appendChild($(`<div class="word" style="font-size:clamp(40px,11vw,64px)">${a} + ${b} = <span style="color:var(--leaf)">${a}${b}</span></div>`)); say(a+b);
     await new Promise(r=>setTimeout(r,900));
     return first; } };
 }
 
+/* -tch / -dge (UFLI 71): short vowel right before /ch/ or /j/ gets the extra t or d */
+function genTch(){
+  const listen = canSpeak() && Math.random()<.45;
+  if(listen){
+    const isT=Math.random()<.5, w=pick(isT?WEEK.tch:WEEK.dge), stem=w.slice(0,-3), end=w.slice(-3);
+    return { async render(el){
+      el.appendChild($(`<div class="prompt">Listen to the end of the word. Is it <b>-tch</b> or <b>-dge</b>?</div>`));
+      const sp=$(`<button class="speak">🔊 Hear it</button>`); sp.onclick=()=>say(w); el.appendChild(sp); setTimeout(()=>say(w),300);
+      const first=await mcStep(el,{show:`<div class="word">${stem}___</div>`, answer:end, choices:["tch","dge"], words:true,
+        hint:`<b>tch</b> says /ch/, like in itch. <b>dge</b> says /j/, like in edge. Listen to the very last sound.`});
+      el.appendChild($(`<div class="sw-word" style="font-size:clamp(40px,11vw,60px)">${chunksHTML(w)}</div>`)); say(w);
+      await wait(900); return first; } };
+  }
+  const kind=pick(["tch","dge","chge"]), w=pick(WEEK[kind]);
+  const wrong = /tch$/.test(w) ? w.replace(/tch$/,"ch") : /dge$/.test(w) ? w.replace(/dge$/,"ge") : /ch$/.test(w) ? w.replace(/ch$/,"tch") : w.replace(/ge$/,"dge");
+  const before = w.replace(/(tch|dge|ch|ge)$/,"");
+  const hint = kind!=="chge" ? `There's a short vowel right before the end, so add the extra <b>${kind[0]}</b>: <b>${kind}</b>.`
+    : /ge$/.test(w) && /[aeiou]$/.test(before) ? `The <b>e</b> at the end makes the vowel say its name. Long vowel, so no extra d.`
+    : /[aeiou]{2}$/.test(before) ? `<b>${before.slice(-2)}</b> is a vowel team, so the vowel is long. No extra t.`
+    : `There's a consonant (<b>${before.slice(-1)}</b>) before the end, not a short vowel. No extra ${/ch$/.test(w)?"t":"d"}.`;
+  return { async render(el){
+    el.appendChild($(`<div class="prompt">Which one is spelled the right way?</div>`));
+    if(canSpeak()){ const sp=$(`<button class="speak">🔊 Hear it</button>`); sp.onclick=()=>say(w); el.appendChild(sp); setTimeout(()=>say(w),300); }
+    const first=await mcStep(el,{answer:w, choices:shuffle([w,wrong]), words:true, hint});
+    say(w); await wait(700); return first; } };
+}
+
 function genHeart(){
   const h=pick(Math.random()<.6?WEEK.heart:REVIEW.heart); const mode=Math.random()<.5;
-  const CLASH={any:"many",many:"any"}; // both fit some sentences, so never offer them together
+  const CLASH={any:["many"],many:["any"],woman:["women","friend"],women:["woman"],friend:["woman"]}; // words that fit the same sentence, so never offer them together
   return { async render(el){
     if(mode){
       el.appendChild($(`<div class="prompt">Listen. Which one is spelled the right way?</div>`));
@@ -781,7 +832,7 @@ function genHeart(){
       else el.appendChild($(`<div class="prompt"><b>${h.w}</b>... cover it with your hand!</div>`));
       return await mcStep(el,{answer:h.w, choices:shuffle([h.w,...shuffle(h.wrong).slice(0,3)]), words:true, hint:h.hint});
     }
-    const others=shuffle([...WEEK.heart,...REVIEW.heart].map(x=>x.w).filter(x=>x!==h.w && x!==CLASH[h.w])).slice(0,3);
+    const others=shuffle([...WEEK.heart,...REVIEW.heart].map(x=>x.w).filter(x=>x!==h.w && !(CLASH[h.w]||[]).includes(x))).slice(0,3);
     return await mcStep(el,{prompt:"Which heart word fits?", show:`<div style="font-size:28px;font-weight:700">${h.s.replace("___","______")}</div>`, answer:h.w, choices:shuffle([h.w,...others]), words:true, hint:`Read the sentence out loud with each word.`});
   } };
 }
@@ -909,6 +960,44 @@ function genLookEnd(){
     const first=await mcStep(el,{answer:w, choices:shuffle(set), words:true, hint:`These all start the same way. Slide your finger under each word and say every sound to the end.`});
     el.appendChild($(`<div class="sw-word" style="font-size:clamp(40px,11vw,60px)">${chunksHTML(w)}</div>`)); say(w);
     await wait(900); return first; } };
+}
+
+/* Unit 5 wrap-up: add three numbers by finding a friendly pair */
+function genThree(){
+  let a,b,c,o; do{ o=R(1,9); a=R(1,3)*10+o; c=R(0,2)*10+(10-o); b=R(11,45); }while(a+b+c>99 || (b%10+o)%10===0 || (b%10+(10-o))%10===0 || b===a || b===c || a===c);
+  const nums=shuffle([a,b,c]); const pairTxt=(x,y)=>`${x} + ${y}`;
+  const right=nums.indexOf(a)<nums.indexOf(c)?pairTxt(a,c):pairTxt(c,a);
+  const others=[[a,b],[b,c]].map(([x,y])=>nums.indexOf(x)<nums.indexOf(y)?pairTxt(x,y):pairTxt(y,x));
+  return { async render(el){
+    el.appendChild($(`<div class="big">${nums.join(" + ")}</div>`));
+    const s1 = await mcStep(el,{prompt:"Look at the ones. Which two numbers make a friendly 10?", answer:right, choices:shuffle([right,...others]), cls:"eqc", hint:`Look at the ones digits. ${o} + ${10-o} = 10!`});
+    const s2 = await mcStep(el,{prompt:`Add the friendly pair: ${a} + ${c}`, answer:a+c, choices:numChoices(a+c), hint:`Add the tens, then the ones. The ones make a new 10!`});
+    const s3 = await mcStep(el,{prompt:`Now add the last number: ${a+c} + ${b}`, answer:a+b+c, choices:numChoices(a+b+c), hint:`${a+c} is a friendly number. Add the tens of ${b}, then the ones.`});
+    el.appendChild($(`<div class="steps"><span class="ok">${nums.join(" + ")} = ${a+b+c}</span></div>`));
+    return s1&&s2&&s3; } };
+}
+
+/* Unit 5 wrap-up: two-step story problems */
+const TWO_STEP = [
+  {ico:"🏀", kind:"more", t:(a,b)=>`Your team scored ${a} points in the first game. In the second game, you scored ${b} more than that. How many points did you score in both games?`, q1:"How many points in the second game?"},
+  {ico:"🦄", kind:"more", t:(a,b)=>`Sparkle the unicorn found ${a} stars on Monday. On Tuesday she found ${b} more than on Monday. How many stars did she find in all?`, q1:"How many stars on Tuesday?"},
+  {ico:"🐶", kind:"more", t:(a,b)=>`The puppy slept ${a} minutes in the morning. In the afternoon, it slept ${b} minutes more than that. How many minutes did it sleep in all?`, q1:"How many minutes in the afternoon?"},
+  {ico:"🌸", kind:"jt", t:(a,b,c)=>`You plant ${a} red flowers and ${b} yellow flowers. Then a bunny eats ${c} of them. How many flowers are left?`, q1:"How many flowers did you plant?"},
+  {ico:"👗", kind:"jt", t:(a,b,c)=>`Your doll has ${a} stickers. She gets ${b} more. Then she gives ${c} to a friend. How many stickers does she have now?`, q1:"How many stickers after she gets more?"},
+  {ico:"🐠", kind:"jt", t:(a,b,c)=>`The pet shop has ${a} fish. A truck brings ${b} more. Then ${c} fish go home with new families. How many fish are at the shop now?`, q1:"How many fish after the truck comes?"},
+];
+function genTwoStep(){
+  const T=pick(TWO_STEP); let a,b,c,text,s1a,ans,q2,h2;
+  if(T.kind==="more"){ a=R(12,35); b=R(5,Math.min(25,99-2*a)); text=T.t(a,b); s1a=a+b; ans=a+s1a; q2=`Now add both: ${a} + ${s1a}`; h2=`Add the tens, then the ones.`; }
+  else { a=R(15,45); b=R(8,Math.min(30,90-a)); c=R(5,Math.min(30,a+b-5)); text=T.t(a,b,c); s1a=a+b; ans=s1a-c; q2=`Now take away: ${s1a} − ${c}`; h2=`Count back ${c} from ${s1a}, or take away the tens first.`; }
+  return { async render(el){
+    el.appendChild($(`<div style="font-size:54px;line-height:1">${T.ico}</div>`));
+    el.appendChild($(`<div style="font-size:24px;font-weight:700;max-width:26ch;line-height:1.35">${text}</div>`));
+    if(canSpeak()){ const sp=$(`<button class="speak">🔊 Read it to me</button>`); sp.onclick=()=>say(text); el.appendChild(sp); }
+    const s1 = await mcStep(el,{prompt:`Step 1: ${T.q1}`, answer:s1a, choices:numChoices(s1a), hint: T.kind==="more" ? `"${b} more than" means add: ${a} + ${b}.` : `Put the two groups together: ${a} + ${b}.`});
+    const s2 = await mcStep(el,{prompt:`Step 2: ${q2}`, answer:ans, choices:numChoices(ans), hint:h2});
+    el.appendChild($(`<div class="steps"><span class="ok">Answer: ${ans}</span></div>`));
+    return s1&&s2; } };
 }
 
 function genMix(){ return pick(GAMES.filter(g=>!["mix","mine","cards"].includes(g.id))).gen(); }
@@ -1233,8 +1322,8 @@ function renderPaint(id){
 function renderParent(){
   app.innerHTML = topBar(true)+`<div class="book parent"><h2 style="color:var(--ink)">For grown-ups</h2>
   <p><b>This week:</b> ${WEEK.label}.</p>
-  <ul><li><b>Math</b> follows Reveal Math Unit 5: doubles, near doubles, making a 10, counting on, splitting into tens and ones, and adjusting to friendly numbers.</li>
-  <li><b>Words</b> use her UFLI lists: open/closed syllables, compound words, and the heart words <i>friend</i> and <i>because</i>.</li>
+  <ul><li><b>Math</b> follows Reveal Math Unit 5: doubles, near doubles, making a 10, counting on, splitting into tens and ones, and adjusting to friendly numbers. For the unit wrap-up, <i>Three Numbers</i> adds three 2-digit numbers by finding a friendly pair first, and <i>Two-Step Stories</i> are multi-step word problems.</li>
+  <li><b>Words</b> use her UFLI lists: two-syllable open/closed words (Lesson 68, like o·pen and ta·ken, mixed with closed/closed words from 67b), -tch and -dge (Lesson 71: a short vowel right before the end gets the extra t or d), and the heart words <i>woman</i>, <i>women</i>, and <i>move</i>.</li>
   <li><b>Listen &amp; Spell</b> reads words aloud using the device's voice. If you hear nothing, check that the iPad isn't on silent.</li>
   <li><b>Review</b> keeps earlier weeks fresh: ${REVIEW.label}. <i>Spelling Bee</i> uses the 50 Scripps second-grade study words (schoolwide bee is Dec 10). <i>Mix It Up</i> pulls from every game.</li>
   <li><b>Story Time</b> has 10 stories written for guided reading levels I through M (the levels are estimates). She reads aloud and taps any word she's stuck on. The word is split into its sound parts and syllables, and each part lights up left to right before the word is said slowly, then at normal speed. This trains her to look all the way through a word instead of guessing from the first letters. After the questions, <i>Read along</i> highlights each word as it's read, for fluency. Tip: when she guesses, point to the end of the word and say "check the end."</li>
